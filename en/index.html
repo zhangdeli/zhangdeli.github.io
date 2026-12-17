@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deli Zhang · Cloud &amp; AI Solutions Architect</title>
+  <meta name="description" content="Deli Zhang - Cloud &amp; AI Solutions Architect with 15+ years in cloud infrastructure. Multi-cloud architecture on AWS / Google Cloud / Azure and enterprise AI adoption.">
+  <meta property="og:title" content="Deli Zhang · Cloud &amp; AI Solutions Architect">
+  <meta property="og:description" content="Multi-cloud architecture / GCP / enterprise AI adoption">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="zh-CN" href="https://zhangdeli.github.io/">
+  <link rel="alternate" hreflang="en" href="https://zhangdeli.github.io/en/">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <style>
+    :root {
+      --text-black: #111827;
+      --text-gray: #374151;
+      --text-gray-light: #4b5563;
+      --text-gray-desc: #6b7280;
+      --border: #e5e5e7;
+      --border-avatar: #d1d5db;
+      --col-year: 9.75rem;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text-black);
+      background: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    main { max-width: 672px; margin: 0 auto; padding: 2rem 2rem 3rem; }
+
+    /* ===== Header ===== */
+    header { padding-top: 2.5rem; }
+    .profile-row { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+    .lang-switch {
+      margin-left: auto; font-size: .8125rem; color: var(--text-gray-desc);
+      text-decoration: none; border: 1px solid var(--border); border-radius: 999px;
+      padding: .2rem .7rem;
+    }
+    .lang-switch:hover { color: var(--text-black); border-color: var(--border-avatar); }
+    .avatar {
+      width: 48px; height: 48px; flex-shrink: 0;
+      border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--border-avatar);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.25rem; font-weight: 900;
+      letter-spacing: -0.02em; color: var(--text-black);
+    }
+    .hero { margin: 1.5rem 0 1.25rem; }
+    .hero-role {
+      margin: 0;
+      font-size: 1.375rem; font-weight: 600;
+      letter-spacing: -0.015em; line-height: 1.3;
+      color: var(--text-black);
+    }
+    .hero-meta {
+      margin: .6rem 0 0;
+      font-size: .9375rem;
+      color: var(--text-gray-desc);
+    }
+    @media (max-width: 640px) {
+      .hero-role { font-size: 1.1875rem; }
+    }
+    .bio { margin-top: 1rem; }
+    .bio p {
+      margin: 0 0 .75rem;
+      color: var(--text-gray);
+      line-height: 1.75;
+      font-size: .9375rem;
+    }
+    .bio a, footer a {
+      color: var(--text-black);
+      text-decoration: underline;
+      text-decoration-color: var(--border-avatar);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color .15s ease, text-decoration-color .15s ease;
+    }
+    .bio a:hover, footer a:hover {
+      color: #000;
+      text-decoration-color: var(--text-gray-light);
+    }
+
+    /* ===== Sections（列表样式复刻参考站）===== */
+    section { padding: 3.5rem 0 1.5rem; }
+    .section-title {
+      margin: 0;
+      color: var(--text-black);
+      font-size: .9375rem; font-weight: 700;
+      letter-spacing: -0.01em;
+      padding-bottom: .875rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .rowlist { list-style: none; margin: 0; padding: 0; }
+    .rowlist li { position: relative; }
+    .rowlist li .row {
+      display: grid;
+      grid-template-columns: var(--col-year) 1fr;
+      align-items: baseline;
+      column-gap: .75rem;
+      padding: .735rem 0;
+      text-decoration: none;
+    }
+    .rowlist li:not(:last-child) .row::after {
+      content: "";
+      position: absolute; bottom: 0; left: var(--col-year); right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .row .year {
+      color: var(--text-gray-light);
+      font-size: .8125rem; font-weight: 400;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .row h3 {
+      margin: 0;
+      color: var(--text-black);
+      font-size: .875rem; font-weight: 600;
+      letter-spacing: -0.005em;
+      line-height: 1.4;
+      transition: opacity .14s ease;
+    }
+    .row .desc {
+      grid-column: 2;
+      margin: .3rem 0 0;
+      color: var(--text-gray-desc);
+      font-size: .8125rem;
+      line-height: 1.65;
+      transition: opacity .14s ease;
+    }
+    .row .desc-list {
+      grid-column: 2;
+      list-style: none;
+      margin: .55rem 0 0;
+      padding: 0;
+    }
+    .row .desc-list li {
+      position: relative;
+      padding-left: .95rem;
+      color: var(--text-gray-desc);
+      font-size: .8125rem;
+      line-height: 1.65;
+      transition: opacity .14s ease;
+    }
+    .row .desc-list li + li { margin-top: .3rem; }
+    .row .desc-list li::before {
+      content: "";
+      position: absolute;
+      left: .15rem; top: .58rem;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: #a1a1aa;
+    }
+    .row .desc-list .lead {
+      color: var(--text-gray);
+      font-weight: 600;
+    }
+    .bio strong { color: var(--text-black); font-weight: 600; }
+    .row strong { color: var(--text-gray); font-weight: 600; }
+    .rowlist:hover .row h3, .rowlist:hover .row .desc,
+    .rowlist:hover .row .desc-list li { opacity: .3; }
+    .rowlist li:hover .row h3, .rowlist li:hover .row .desc,
+    .rowlist li:hover .row .desc-list li { opacity: 1; }
+
+    /* ===== 技术能力（紧凑单行：沿用两列网格，类别与关键词同行） ===== */
+    .skill-list { list-style: none; margin: 0; padding: 0; }
+    .skill-list li {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--col-year) minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: .75rem;
+      padding: .6rem 0;
+    }
+    .skill-list li:not(:last-child)::after {
+      content: "";
+      position: absolute; bottom: 0; left: var(--col-year); right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-cat {
+      color: var(--text-gray);
+      font-weight: 500;
+      font-size: .8125rem;
+      white-space: nowrap;
+    }
+    .skill-body {
+      font-size: .8125rem; line-height: 1.65;
+      transition: opacity .14s ease;
+    }
+    .skill-keys { color: var(--text-gray-desc); display: flex; flex-wrap: wrap; }
+    .skill-keys .kw { white-space: nowrap; }
+    .skill-keys .kw:not(:last-child)::after { content: "·"; margin: 0 .22rem; color: var(--text-gray-light); }
+    .skill-list:hover .skill-body { opacity: .3; }
+    .skill-list li:hover .skill-body { opacity: 1; }
+
+    /* ===== 折叠早期经历（开关作为列表中的一行，字体沿用原有样式） ===== */
+    .fold-row { padding: .85rem 0 1rem; }
+    .fold-toggle {
+      display: inline-flex; align-items: baseline; gap: .5rem;
+      margin: 0; padding: 0; border: 0; background: none;
+      color: var(--text-gray-desc); cursor: pointer;
+      font-family: inherit;
+      font-size: .875rem; font-weight: 500;
+      letter-spacing: -0.005em;
+      transition: color .15s ease;
+    }
+    .fold-toggle:hover { color: var(--text-gray-light); }
+    .fold-toggle:focus-visible {
+      outline: 2px solid var(--text-gray-desc); outline-offset: 4px; border-radius: 2px;
+    }
+    .fold-toggle .caret { font-size: .75rem; line-height: 1; }
+    .fold-item[hidden] { display: none; }
+    /* 悬停开关时不让上方经历变灰 */
+    .rowlist:has(.fold-toggle:hover) .row h3,
+    .rowlist:has(.fold-toggle:hover) .row .desc,
+    .rowlist:has(.fold-toggle:hover) .row .desc-list li { opacity: 1; }
+
+    /* ===== Certifications ===== */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding-top: 1.5rem;
+    }
+    .cert { text-align: center; }
+    .cert .badge-box {
+      height: 88px;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .cert img {
+      width: 88px; height: 88px;
+      object-fit: contain;
+      transition: transform .18s ease;
+    }
+    .cert img.smaller { width: 72px; height: 72px; }
+    .cert:hover img { transform: translateY(-3px) scale(1.04); }
+    .cert .cert-name {
+      margin-top: .6rem;
+      color: var(--text-gray);
+      font-size: .8125rem; font-weight: 500;
+      line-height: 1.45;
+    }
+    .cert .cert-issuer {
+      margin-top: .15rem;
+      color: var(--text-gray-desc);
+      font-size: .75rem;
+    }
+    @media (max-width: 560px) {
+      .cert-grid { gap: .75rem; }
+      .cert img { width: 72px; height: 72px; }
+    }
+
+    /* ===== Footer ===== */
+    footer { margin-top: 4.5rem; }
+    footer .divider { margin: 1.5rem 0; border-bottom: 1px solid var(--border); }
+    footer .links { font-size: .875rem; margin: 0 0 .75rem; color: var(--text-gray); }
+    footer .meta { font-size: .75rem; color: var(--text-gray-light); }
+    footer .meta p { margin: .25rem 0; }
+
+    @media (max-width: 560px) {
+      main { padding: 1.25rem 1.25rem 2.5rem; }
+      .rowlist li .row {
+        grid-template-columns: 1fr;
+        padding-top: .9rem; padding-bottom: .9rem;
+      }
+      .row .year { margin-bottom: .2rem; }
+      .row .desc { grid-column: 1; }
+      .row .desc-list { grid-column: 1; }
+      .rowlist li:not(:last-child) .row::after { left: 0; }
+      .skill-list li { grid-template-columns: minmax(0, 1fr); padding: .65rem 0; }
+      .skill-cat { margin-bottom: .15rem; }
+      .skill-list li:not(:last-child)::after { left: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="profile-row">
+      <img class="avatar" src="../assets/profile.jpg" width="48" height="48" alt="Deli Zhang" fetchpriority="high">
+      <h1>Deli Zhang</h1>
+      <a class="lang-switch" href="../" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </div>
+    <div class="hero">
+      <p class="hero-role">Cloud &amp; AI Solutions Architect</p>
+      <p class="hero-meta">15+ Years in Cloud Infrastructure &amp; Technology</p>
+    </div>
+    <div class="bio">
+      <p><strong>I design and deliver cloud computing and AI solutions, with 15+ years of experience in internet infrastructure, cloud computing and enterprise technical services.</strong></p>
+      <p>I have worked extensively across AWS, Google Cloud and Microsoft Azure, with strong skills in enterprise multi-cloud architecture, cloud infrastructure planning, Kubernetes platform engineering and solving complex technical problems.</p>
+      <p>I focus on enterprise AI adoption and solution delivery, with hands-on experience in the Google Cloud AI ecosystem, Vertex AI, Gemini, LLMs and AI agents, spanning cloud infrastructure, AI workloads and intelligent application architecture.</p>
+      <p>I start from business requirements to drive technical analysis, architecture planning and solution design, helping enterprises build stable, secure and scalable cloud and AI platforms.</p>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="section-title">Experience</h2>
+    <ul class="rowlist">
+      <li>
+        <div class="row">
+          <span class="year">2024 – Present</span>
+          <h3>Global Cloud Service Provider · Solutions Architect</h3>
+          <p class="desc">Provide public cloud and AI consulting, solution design and project delivery for large enterprise customers across AWS, Google Cloud and Microsoft Azure.</p>
+          <ul class="desc-list">
+            <li><span class="lead">Multi-cloud architecture:</span> Design cloud infrastructure, networking, compute, storage, container and security architectures from business requirements.</li>
+            <li><span class="lead">Enterprise cloud solutions:</span> Contribute to enterprise Landing Zone, cloud migration, infrastructure governance and cloud cost optimization projects.</li>
+            <li><span class="lead">AI adoption:</span> Explore Vertex AI, Gemini, LLMs and enterprise AI use cases on the Google Cloud AI ecosystem.</li>
+            <li><span class="lead">Consulting &amp; pre-sales:</span> Take part in requirement analysis, technical workshops, architecture design and solution proposals.</li>
+            <li><span class="lead">Delivery &amp; technical support:</span> Analyze complex cloud issues, troubleshoot critical incidents and lead technical implementation of key projects.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">2022 – 2024 (2 yrs)</span>
+          <h3>Shanghai Tianmi Digital Technology (IGG) · Cloud Architect</h3>
+          <p class="desc">Led multi-cloud infrastructure design and build-out for the group, driving cloud governance, cost optimization and AI adoption.</p>
+          <ul class="desc-list">
+            <li>Designed the AWS / GCP / Azure multi-cloud architecture and cross-cloud network <strong>from 0 to 1</strong>, supporting the group's global infrastructure.</li>
+            <li>Established cloud governance and cost optimization practices, saving <strong>about $1M per year</strong> in cloud spend.</li>
+            <li>Planned and built the container platforms (EKS / GKE) and big data platforms (Doris / Hadoop / BigQuery).</li>
+            <li>Advanced cloud security, infrastructure standardization and resource management.</li>
+            <li>Contributed to enterprise AI and AIGC platforms, bringing generative AI into game development.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="fold-row">
+        <button class="fold-toggle" type="button" aria-expanded="false">
+          <span class="caret" aria-hidden="true">▶</span><span>Show experience from 2008–2022</span>
+        </button>
+      </li>
+      <li class="fold-item" hidden>
+        <div class="row">
+          <span class="year">2020 – 2022 (1 yr 9 mos)</span>
+          <h3>Shanghai Dawei Internet Technology · Operations Manager</h3>
+          <p class="desc">Planned the operations system and automation platform (GitLab / Jenkins / Jira CI/CD), hardened monitoring and information security, landed an Alibaba Cloud and IDC hybrid architecture, and built up the team.</p>
+        </div>
+      </li>
+      <li class="fold-item" hidden>
+        <div class="row">
+          <span class="year">2017 – 2020 (2 yrs 7 mos)</span>
+          <h3>Ping An Bank Financial Services (Shanghai) · Operations Architect</h3>
+          <p class="desc">Defined OS and middleware security baselines, built the Pafa5 control platform and automated operations, ran the credit card platform for 9 agent banks, and passed <strong>MLPS Level 3</strong> certification while meeting the bank's SLA standards.</p>
+        </div>
+      </li>
+      <li class="fold-item" hidden>
+        <div class="row">
+          <span class="year">2014 – 2017 (3 yrs 1 mo)</span>
+          <h3>Woqu (Shanghai) Technology · Head of Operations</h3>
+          <p class="desc">Led the full migration from IDC to Alibaba Cloud, built the Alibaba Cloud architecture and a private cloud (ZStack + KVM), and set up monitoring, logging and Docker microservices.</p>
+        </div>
+      </li>
+      <li class="fold-item" hidden>
+        <div class="row">
+          <span class="year">2013 – 2014 (1 yr 2 mos)</span>
+          <h3>Wison Communications (Wison Group) · Senior Operations Engineer</h3>
+          <p class="desc">Planned IDC data center construction, ran Linux servers with automation scripts, and handled remote emergency response and protocol analysis for telecom systems.</p>
+        </div>
+      </li>
+      <li class="fold-item" hidden>
+        <div class="row">
+          <span class="year">2008 – 2013 (4 yrs 8 mos)</span>
+          <h3>ZTE · Operations Engineer</h3>
+          <p class="desc">Commissioned ZTE servers and telecom equipment, ran Linux systems and data migration cutovers, and supported pre-sales technical analysis.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="section-title">Projects</h2>
+    <ul class="rowlist">
+      <li>
+        <div class="row">
+          <span class="year">Jun – Sep 2026</span>
+          <h3>Game Content Moderation Agent (Multimodal App on Gemini)</h3>
+          <ul class="desc-list">
+            <li><span class="lead">Background:</span> A content safety moderation system for games covering text, images, voice and 3D scenes, with a single entry point for all business teams.</li>
+            <li><span class="lead">Customer value:</span> Helped the customer deliver the full lifecycle: <strong>business design, implementation, cloud deployment and ongoing operations</strong>.</li>
+            <li><span class="lead">Architecture &amp; stack:</span> Co-designed an asynchronous moderation architecture: a unified entry routes by path to each service, Pub/Sub absorbs traffic peaks, GKE autoscales on backlog, and results are called back to the business and written to BigQuery. Gemini is the moderation backbone; 3D scenes are rendered into multi-angle screenshots with chromedp, stored in Cloud Storage, then sent to Gemini as images.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">Apr – Jul 2025</span>
+          <h3>Da Vinci Cloud Platform for a Major Pharma Company (Multi-Region on GCP)</h3>
+          <ul class="desc-list">
+            <li><span class="lead">Background:</span> A globally available cloud application for a major pharmaceutical company across US West, Europe and Asia-Pacific, with unified traffic steering so each business unit connects to the nearest region.</li>
+            <li><span class="lead">Customer value:</span> Helped the customer deliver the full lifecycle: <strong>architecture design, networking, cloud deployment and monitoring &amp; operations</strong>.</li>
+            <li><span class="lead">Architecture &amp; stack:</span> Designed a multi-region high-availability architecture: global traffic is routed through ALB and multi-cluster gateways, protected by Cloud Armor, and served by autoscaling GKE, with data in Cloud SQL and a Redis cache. Built on Shared VPC, connected to on-premises via Cloud VPN, with real-time cross-region read replicas and bastion hosts for secure operations.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">Jun 2023</span>
+          <h3>IGG AI Q&amp;A System</h3>
+          <p class="desc">A game-themed AI knowledge base: after evaluating GPT-4, PaLM2, Claude2 and Llama2, chose Azure OpenAI GPT-4 as the foundation and completed model deployment, configuration management and release.</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">May 2023</span>
+          <h3>AIGC Training Platform</h3>
+          <p class="desc">Built an intelligent training platform for the art team on AWS All-In-One AI: SD WebUI integrated with SageMaker, trained models stored in S3, with documentation and team training.</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">Apr 2023</span>
+          <h3>Stable Diffusion Image Platform on GKE</h3>
+          <p class="desc">Built a Stable Diffusion image generation platform on GCP with GKE, Agones and Filestore, using cloud GPUs for fast, efficient generation.</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">Jul 2022</span>
+          <h3>Serverless Big Data on EMR on EKS Fargate</h3>
+          <p class="desc">Ran big data jobs on serverless infrastructure with resources released automatically after completion; the architecture was delivered to production.</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">Feb 2022</span>
+          <h3>IGG Cloud Security Optimization</h3>
+          <p class="desc">Standardized the firewall request process, rolled out Linux / middleware / database security baselines, added Web Application Firewall (WAF) protection and enabled MFA on cloud accounts.</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">Mar 2021</span>
+          <h3>Dawei ATES Operations Automation Platform</h3>
+          <p class="desc">Integrated GitLab, Jumpserver, Zabbix, Jenkins, Jira, Nacos and YApi into one operations platform, <strong>improving efficiency by about 80%</strong>; built a Fluentd + Elasticsearch + Kibana logging platform and hardened systems with 2FA.</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">Jun 2018</span>
+          <h3>Ping An Bank Linux &amp; Middleware Baselines</h3>
+          <p class="desc">Standardized OS and middleware baselines for 9 agent banks, deployed RocketMQ, Redis, Nginx and Weblogic clusters, and passed <strong>MLPS Level 3</strong> certification.</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">Nov 2017</span>
+          <h3>Ping An Bank Operations Platform Deployment</h3>
+          <p class="desc">Built the Pafa5 agent-bank control platform, monitoring (Zabbix / Grafana + InfluxDB), code and project management (GitLab / Jira), automated release (Ansible / Jenkins) and an ELK logging platform.</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">Jan 2016</span>
+          <h3>Woqu: Full IDC Migration to Alibaba Cloud</h3>
+          <p class="desc">Designed the Alibaba Cloud e-commerce architecture and migration plan, built a rehearsal environment for migration testing, and ensured smooth database and application migration with continuous service.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="section-title">Skills</h2>
+    <ul class="skill-list">
+      <li>
+        <span class="skill-cat">Cloud</span>
+        <div class="skill-body"><span class="skill-keys"><span class="kw">AWS / Google Cloud / Azure</span><span class="kw">Multi-cloud architecture</span><span class="kw">Landing Zone</span><span class="kw">Migration &amp; governance</span></span></div>
+      </li>
+      <li>
+        <span class="skill-cat">AI</span>
+        <div class="skill-body"><span class="skill-keys"><span class="kw">Vertex AI</span><span class="kw">Gemini</span><span class="kw">Azure OpenAI</span><span class="kw">SageMaker</span><span class="kw">RAG</span><span class="kw">AI Agent</span><span class="kw">LLM application architecture</span><span class="kw">Prompt Engineering</span><span class="kw">Stable Diffusion</span></span></div>
+      </li>
+      <li>
+        <span class="skill-cat">Containers</span>
+        <div class="skill-body"><span class="skill-keys"><span class="kw">GKE / EKS / AKS</span><span class="kw">GPU scheduling</span><span class="kw">AI Workload</span></span></div>
+      </li>
+      <li>
+        <span class="skill-cat">Data</span>
+        <div class="skill-body"><span class="skill-keys"><span class="kw">BigQuery</span><span class="kw">Doris</span><span class="kw">Hadoop</span><span class="kw">EMR on EKS</span><span class="kw">Serverless big data</span></span></div>
+      </li>
+      <li>
+        <span class="skill-cat">Network &amp; Security</span>
+        <div class="skill-body"><span class="skill-keys"><span class="kw">Cross-cloud networking</span><span class="kw">Cloud security baselines</span><span class="kw">IAM / MFA</span><span class="kw">WAF</span></span></div>
+      </li>
+      <li>
+        <span class="skill-cat">Operations</span>
+        <div class="skill-body"><span class="skill-keys"><span class="kw">FinOps</span><span class="kw">Observability (Zabbix / Prometheus / Grafana / ELK)</span><span class="kw">Reliability engineering</span><span class="kw">CI/CD (Jenkins / GitLab)</span><span class="kw">Ansible</span></span></div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="section-title">Education</h2>
+    <ul class="rowlist">
+      <li>
+        <div class="row">
+          <span class="year">2010 – 2013</span>
+          <h3>Shanghai Jiao Tong University · B.Eng., Computer Science and Technology</h3>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="year">2006 – 2009</span>
+          <h3>Shanghai Jiao Tong University · Associate Degree, Computer Applications</h3>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-grid">
+      <div class="cert">
+        <div class="badge-box">
+          <img class="smaller" src="../assets/certs/gcp-pca.png" width="72" height="72" alt="Google Cloud Certified - Professional Cloud Architect" loading="lazy">
+        </div>
+        <p class="cert-name">Professional Cloud Architect</p>
+        <p class="cert-issuer">Google Cloud Certified</p>
+      </div>
+      <div class="cert">
+        <div class="badge-box">
+          <img class="smaller" src="../assets/certs/gcp-genai-leader.png" width="72" height="72" alt="Google Cloud Certified - Generative AI Leader" loading="lazy">
+        </div>
+        <p class="cert-name">Generative AI Leader</p>
+        <p class="cert-issuer">Google Cloud Certified</p>
+      </div>
+      <div class="cert">
+        <div class="badge-box">
+          <img src="../assets/certs/aws-saa.png" width="88" height="88" alt="AWS Certified Solutions Architect - Associate" loading="lazy">
+        </div>
+        <p class="cert-name">Solutions Architect - Associate</p>
+        <p class="cert-issuer">AWS Certified</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="divider"></div>
+    <p class="links">
+      <a href="https://github.com/zhangdeli" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
+    <div class="meta">
+      <p>Copyright &copy; 2026 Deli Zhang ʕ•ᴥ•ʔ</p>
+    </div>
+  </footer>
+</main>
+<script>
+  (function () {
+    var btn = document.querySelector('.fold-toggle');
+    var items = document.querySelectorAll('.fold-item');
+    var caret = btn.querySelector('.caret');
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      for (var i = 0; i < items.length; i++) items[i].hidden = open;
+      caret.textContent = open ? '▶' : '▼';
+    });
+  })();
+</script>
+</body>
+</html>

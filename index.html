@@ -8,6 +8,8 @@
   <meta property="og:title" content="Deli Zhang">
   <meta property="og:description" content="云架构师 · 多云架构 / GCP / AI 应用落地">
   <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="zh-CN" href="https://zhangdeli.github.io/">
+  <link rel="alternate" hreflang="en" href="https://zhangdeli.github.io/en/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <style>
     :root {
@@ -35,6 +37,12 @@
     /* ===== Header ===== */
     header { padding-top: 2.5rem; }
     .profile-row { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+    .lang-switch {
+      margin-left: auto; font-size: .8125rem; color: var(--text-gray-desc);
+      text-decoration: none; border: 1px solid var(--border); border-radius: 999px;
+      padding: .2rem .7rem;
+    }
+    .lang-switch:hover { color: var(--text-black); border-color: var(--border-avatar); }
     .avatar {
       width: 48px; height: 48px; flex-shrink: 0;
       border-radius: 50%; object-fit: cover;
@@ -279,6 +287,7 @@
     <div class="profile-row">
       <img class="avatar" src="assets/profile.jpg" width="48" height="48" alt="Deli Zhang" fetchpriority="high">
       <h1>Deli Zhang</h1>
+      <a class="lang-switch" href="en/" hreflang="en" lang="en">English</a>
     </div>
     <div class="hero">
       <p class="hero-role">Cloud &amp; AI Solutions Architect</p>
